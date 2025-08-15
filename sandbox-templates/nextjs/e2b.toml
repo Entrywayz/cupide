@@ -1,0 +1,17 @@
+# This is a config for E2B sandbox template.
+# You can use template ID (ni3n2ezhqjvtyw72u2cn) or template name (cupid-nextts-2) to create a sandbox:
+
+# Python SDK
+# from e2b import Sandbox, AsyncSandbox
+# sandbox = Sandbox("cupid-nextts-2") # Sync sandbox
+# sandbox = await AsyncSandbox.create("cupid-nextts-2") # Async sandbox
+
+# JS SDK
+# import { Sandbox } from 'e2b'
+# const sandbox = await Sandbox.create('cupid-nextts-2')
+
+team_id = "d2b125c0-e4d2-4702-bd85-67448ce89494"
+start_cmd = "/compile_page.sh"
+dockerfile = "e2b.Dockerfile"
+template_name = "cupid-nextts-2"
+template_id = "ni3n2ezhqjvtyw72u2cn"

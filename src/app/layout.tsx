@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { TRPCReactProvider } from '@/trpc/client'
 import { Toaster } from "@/components/ui/sonner";
+import LiquidChrome from "@/components/ui/liquidchrome";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,11 +28,31 @@ export default function RootLayout({
   return (
     <TRPCReactProvider>
       <html lang="en">
+        
         <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+          className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
         >
-          <Toaster />
-          {children}
+          {/* Liquid Chrome фон на весь экран */}
+          <LiquidChrome
+            baseColor={[0.7, 0.5, 1]}
+            speed={0.4}
+            amplitude={0.5}
+            interactive={false}
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100vh',
+              zIndex: -1
+            }}
+          />
+          
+          {/* Контент поверх фона */}
+          <div style={{ position: 'relative', zIndex: 1 }}>
+            <Toaster />
+            {children}
+          </div>
         </body>
       </html>
     </TRPCReactProvider>
